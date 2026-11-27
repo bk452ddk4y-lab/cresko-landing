@@ -197,7 +197,13 @@ section{position:relative}
 .vb-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .vb-btns .btn{padding:12px 20px;font-size:14px}
 .vb-nesto{width:clamp(96px,11vw,140px)}
-.vb-meta{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;color:var(--lilac-deep);letter-spacing:.06em;text-transform:uppercase}
+.vb-meta{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;color:var(--lilac-deep);letter-spacing:.06em;text-transform:uppercase;gap:12px;white-space:nowrap}
+/* tuile étroite : la question prend toute la largeur, Nesto passe au-dessus */
+.t-quiz{container-type:inline-size}
+@container (max-width:430px){
+  .vb{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  .vb-nesto{order:-1;justify-self:center;width:112px}
+}
 
 /* legends */
 .deck{position:relative;height:280px;margin-top:22px}
@@ -651,7 +657,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     <div class="soc-txt">
       <span class="eyebrow" data-reveal>Entre amis</span>
       <h2 data-reveal>Investis avec tes potes.</h2>
-      <p class="lead" data-reveal>Ajoute tes amis par leur pseudo. Leurs achats, leurs ventes, leurs séries et leurs montées de coupe arrivent dans ton Feed, et un Bravo leur montre que tu as vu.</p>
+      <p class="lead" data-reveal>Ajoute tes amis. Leurs achats, leurs ventes, leurs séries et leurs montées de coupe arrivent dans ton Feed, et un Bravo leur montre que tu as vu.</p>
       <p class="soc-hint" data-reveal>Touche un Bravo pour essayer.</p>
     </div>
     <div class="soc-stage">
