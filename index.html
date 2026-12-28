@@ -17,21 +17,23 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16a34a">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"CRESKO","alternateName":"cresko.fr","url":"https://cresko.fr/","inLanguage":"fr"},{"@type":"Organization","name":"CRESKO","url":"https://cresko.fr/","logo":"https://cresko.fr/favicon.png","email":"bonjour@cresko.fr"},{"@type":"MobileApplication","name":"CRESKO","operatingSystem":"iOS","applicationCategory":"EducationalApplication","inLanguage":"fr","description":"Apprends à investir en t'amusant : leçons de 5 minutes, mini-jeux, marchés réels.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"CRESKO","alternateName":"cresko.fr","url":"https://cresko.fr/","inLanguage":"fr"},{"@type":"Organization","name":"CRESKO","url":"https://cresko.fr/","logo":"https://cresko.fr/favicon.png","email":"bonjour@cresko.fr"},{"@type":"MobileApplication","name":"CRESKO","operatingSystem":"iOS, Android","applicationCategory":"EducationalApplication","inLanguage":"fr","description":"Apprends à investir en t'amusant : leçons de 5 minutes, mini-jeux, marchés réels.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/Baloo2_800ExtraBold.woff2" crossorigin>
+<link rel="preload" as="image" href="img/nesto-saute.webp" fetchpriority="high">
 <!-- Polices HÉBERGÉES ICI (fonts/), jamais chargées depuis Google : chaque visite enverrait l'IP
      du visiteur à Google sans consentement (condamné par le tribunal de Munich, 20 janv. 2022). -->
 <style>
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Baloo2_600SemiBold.ttf') format('truetype')}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Baloo2_700Bold.ttf') format('truetype')}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Baloo2_800ExtraBold.ttf') format('truetype')}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold.ttf') format('truetype')}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Nunito_700Bold.ttf') format('truetype')}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Nunito_800ExtraBold.ttf') format('truetype')}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/Nunito_900Black.ttf') format('truetype')}
-@font-face{font-family:'Nunito';font-style:italic;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold_Italic.ttf') format('truetype')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Baloo2_600SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Baloo2_700Bold.woff2') format('woff2')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Baloo2_800ExtraBold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Nunito_700Bold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Nunito_800ExtraBold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/Nunito_900Black.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold_Italic.woff2') format('woff2')}
 </style>
 <style>
 :root{
@@ -130,7 +132,10 @@ a{color:inherit}
 .hill h1{font-size:clamp(38px, 6vw, 74px);color:#fff;max-width:16ch;margin-inline:auto;text-shadow:0 3px 0 rgba(0,0,0,.12)}
 .hill p.lead{max-width:34rem;margin:18px auto 0;font-size:clamp(17px,1.6vw,20px);color:#EAF7E4;font-weight:700}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:26px;font-weight:800;font-size:14px;color:#D6F0CD}
+.rating{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-weight:900;font-size:17px;line-height:1;color:#fff}
+.rating .stars{display:inline-flex;gap:3px}
+.rating svg{width:20px;height:20px;fill:var(--sun)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:20px;font-weight:800;font-size:14px;color:#D6F0CD}
 .facts span{display:inline-flex;align-items:center;gap:8px}
 .facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
 .scroll-hint{display:inline-flex;margin-top:34px;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#CFEBC6;text-decoration:none}
@@ -454,7 +459,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .trade .btn{width:100%}
 .markets .note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
-@media (max-width:900px){.markets .wrap{grid-template-columns:1fr;gap:34px}.markets .txt{order:-1}}
+@media (max-width:900px){.markets .wrap{grid-template-columns:minmax(0,1fr);gap:34px}.markets .txt{order:-1}}
 
 /* ── Ligue (refonte) ── */
 .league{background:var(--night);color:#fff;overflow:hidden}
@@ -507,6 +512,24 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 60px));visibility:hidden;z-index:90;background:#1B2418;color:#fff;font-weight:800;border-radius:16px;padding:14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.2,1.3,.4,1),visibility 0s linear .45s;max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,1.3,.4,1),visibility 0s}
 
+/* ── Téléphone (28 déc. 2026) : le bouton du store visible sans défiler, même dans le navigateur
+   d'Instagram (écran plus court), et un seul store affiché quand on reconnaît le téléphone ── */
+.os-ios .play-btn,.os-android .store-btn{display:none}
+@media (max-width:640px){
+  .hill{padding-top:56px;--hr:70px}
+  .hill p.lead{margin-top:12px;line-height:1.45;text-wrap:balance}
+  .cta-row{margin-top:22px}
+}
+@media (max-width:350px){
+  .wordmark{font-size:78px}
+  .hill h1{font-size:33px}
+  .btn.store-big b{font-size:26px}
+  .fiche .btn{padding-inline:12px;font-size:14px}
+}
+@media (max-width:640px) and (max-height:700px){
+  .hill{margin-top:-118px;padding-top:50px}
+  .cta-row{margin-top:18px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rays{animation:none}
@@ -526,7 +549,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       <a href="#prix">Prix</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn" href="#telecharger">Télécharger</a>
+    <a class="btn" id="navDl" href="#telecharger">Télécharger</a>
   </div>
   <div class="xpbar" aria-hidden="true"><i id="xpbar"></i></div>
 </header>
@@ -550,7 +573,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     <div class="float chip-f" data-depth="1.5" data-speed="-0.65" style="right:22%;top:82%"><span class="chip"><span class="co" style="font-family:var(--display);font-size:18px">×3</span><span>Combo</span></span></div>
 
     <button class="nesto-hero" id="nestoHero" type="button" aria-label="Nesto, la mascotte de CRESKO. Clique pour le faire sauter." style="background:none;border:0;padding:0;display:block">
-      <img src="img/nesto-saute.png" alt="Nesto, le chat mascotte de CRESKO, qui saute de joie" width="896" height="1102">
+      <img src="img/nesto-saute.webp" alt="Nesto, le chat mascotte de CRESKO, qui saute de joie" width="896" height="1102">
     </button>
   </div>
 
@@ -561,6 +584,8 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       <a class="btn dark store-btn store-big" href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg><span><small>Télécharger sur</small><b>l'App Store</b></span></a>
       <a class="btn dark play-btn store-big" href="https://play.google.com/store/apps/details?id=com.artusdebaillon.cresko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D0FF" d="M3.6 1.9C3.2 2.2 3 2.7 3 3.3v17.4c0 .6.2 1.1.6 1.4L13.5 12z"/><path fill="#00F076" d="M16.8 8.7 5.4 2.1c-.7-.4-1.3-.4-1.8-.2L13.5 12z"/><path fill="#FF4B55" d="M16.8 15.3 5.4 21.9c-.7.4-1.3.4-1.8.2L13.5 12z"/><path fill="#FFD200" d="M20.7 10.9 16.8 8.7 13.5 12l3.3 3.3 3.9-2.2c1.1-.7 1.1-1.6 0-2.2z"/></svg><span><small>Télécharger sur</small><b>Google Play</b></span></a>
     </div>
+    <!-- Note relevée sur l'App Store France le 28 déc. 2026 (18 notes) : à remettre à jour si elle change. -->
+    <p class="rating"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg></span>5/5 sur l'App Store</p>
     <div class="facts"><span>Gratuit pour commencer</span><span>5 minutes par jour</span><span>100 % en français</span></div>
     <a class="scroll-hint" href="#mission" aria-label="Descendre"><i></i>Scrolle</a>
   </div>
@@ -599,14 +624,14 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       <article class="tile t-path" data-reveal>
         <span class="kicker">Le parcours</span>
         <h3>8 chapitres, de zéro à expert.</h3>
-        <p class="d">57 leçons dans l'ordre où tu en as besoin : d'abord comprendre, ensuite te défendre, puis passer à l'action.</p>
-        <div class="mini"><img src="img/apprenant.webp" alt=""><div><b>Des leçons super courtes</b><span>5 minutes, une seule idée, un exemple chiffré, quelques questions et un mini-jeu.</span></div></div>
+        <p class="d">54 leçons dans l'ordre où tu en as besoin : d'abord comprendre, ensuite te défendre, puis passer à l'action.</p>
+        <div class="mini"><img loading="lazy" decoding="async" src="img/apprenant.webp" alt=""><div><b>Des leçons super courtes</b><span>5 minutes, une seule idée, un exemple chiffré, quelques questions et un mini-jeu.</span></div></div>
         <div class="path-box" id="pathBox">
           <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <path id="trailBg" d="M40 210 C 150 210, 170 80, 230 80 S 330 220, 420 220 S 540 70, 610 70 S 720 230, 800 220 S 910 90, 960 90" fill="none" stroke="#C8E0BD" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
             <path id="trail" d="M40 210 C 150 210, 170 80, 230 80 S 330 220, 420 220 S 540 70, 610 70 S 720 230, 800 220 S 910 90, 960 90" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
           </svg>
-          <img class="rider" id="rider" src="img/motive.webp" alt="">
+          <img loading="lazy" decoding="async" class="rider" id="rider" src="img/motive.webp" alt="">
         </div>
       </article>
 
@@ -620,7 +645,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
             <div class="st" id="vbStatement"></div>
             <div class="fb" id="vbFeedback"></div>
           </div>
-          <img class="vb-nesto" id="vbNesto" src="img/reflechi.webp" alt="">
+          <img loading="lazy" decoding="async" class="vb-nesto" id="vbNesto" src="img/reflechi.webp" alt="">
         </div>
         <div class="vb-btns" id="vbBtns">
           <button class="btn" type="button" data-a="1">Vrai</button>
@@ -636,7 +661,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F97C50" d="M12.6 2.2c.4 3-1.2 4.6-2.6 6.1C8.6 9.8 7 11.4 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-1.7-.7-3-1.5-4 .1 1.3-.4 2.3-1.3 2.8.4-3.2-.5-7.5-1.6-10.9z"/><path fill="#FFC94A" d="M12 12.5c-1.3 1.2-2 2.2-2 3.4a2 2 0 0 0 4 0c0-1.2-.8-2.2-2-3.4z"/></svg>
           <span class="n" id="streakN">30</span><span class="u">jours<br>de série</span>
         </div>
-        <div class="cups" id="cups"><img src="img/trophy-bronze.webp" alt="Trophée bronze : Nesto et son portefeuille qui monte"><img src="img/trophy-argent.webp" alt="Trophée argent : sept jours de série"><img src="img/trophy-or.webp" alt="Trophée or : Nesto patient"><img src="img/trophy-diamant.webp" alt="Trophée diamant : le Bilan final"></div>
+        <div class="cups" id="cups"><img loading="lazy" decoding="async" src="img/trophy-bronze.webp" alt="Trophée bronze : Nesto et son portefeuille qui monte"><img loading="lazy" decoding="async" src="img/trophy-argent.webp" alt="Trophée argent : sept jours de série"><img loading="lazy" decoding="async" src="img/trophy-or.webp" alt="Trophée or : Nesto patient"><img loading="lazy" decoding="async" src="img/trophy-diamant.webp" alt="Trophée diamant : le Bilan final"></div>
         <p class="d" style="font-size:15px">Missions du jour, coffres, et la Ligue chaque semaine.</p>
       </article>
 
@@ -666,7 +691,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       <p class="soc-hint" data-reveal>Touche un Bravo pour essayer.</p>
     </div>
     <div class="soc-stage">
-      <img class="soc-nesto" src="img/m-cool.webp" alt="">
+      <img loading="lazy" decoding="async" class="soc-nesto" src="img/m-cool.webp" alt="">
       <div class="fphone" aria-label="Le Feed des amis, tel qu'il apparaît dans l'app">
         <div class="fscreen">
           <div class="fhead">
@@ -699,10 +724,10 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       <h2 class="h2" data-reveal>Les vrais cours, zéro risque.</h2>
       <p class="lead" data-reveal>Les pièces que tu gagnes dans l'app, tu les investis en bourse, sur les vrais cours. De l'argent fictif, de vraies décisions.</p>
       <ul class="points">
-        <li data-reveal><img class="ic" src="img/coin.webp" alt=""><div><b>Tes pièces deviennent ton capital</b><span>Coffres, quêtes, série, trophées : 1 pièce vaut 1 dollar sur les marchés.</span></div></li>
-        <li data-reveal><img class="ic" src="img/order-more.webp" alt=""><div><b>Achète, vends, regarde ce qui se passe</b><span>Sans mettre un euro, et sans rien risquer.</span></div></li>
-        <li data-reveal><img class="ic" src="img/order-limit.webp" alt=""><div><b>L'ordre à cours limité</b><span>Tu fixes ton prix, l'achat attend qu'il soit atteint.</span></div></li>
-        <li data-reveal><img class="ic" src="img/order-stop.webp" alt=""><div><b>L'ordre stop</b><span>Il vend tout seul si le cours descend trop bas.</span></div></li>
+        <li data-reveal><img loading="lazy" decoding="async" class="ic" src="img/coin.webp" alt=""><div><b>Tes pièces deviennent ton capital</b><span>Coffres, quêtes, série, trophées : 1 pièce vaut 1 dollar sur les marchés.</span></div></li>
+        <li data-reveal><img loading="lazy" decoding="async" class="ic" src="img/order-more.webp" alt=""><div><b>Achète, vends, regarde ce qui se passe</b><span>Sans mettre un euro, et sans rien risquer.</span></div></li>
+        <li data-reveal><img loading="lazy" decoding="async" class="ic" src="img/order-limit.webp" alt=""><div><b>L'ordre à cours limité</b><span>Tu fixes ton prix, l'achat attend qu'il soit atteint.</span></div></li>
+        <li data-reveal><img loading="lazy" decoding="async" class="ic" src="img/order-stop.webp" alt=""><div><b>L'ordre stop</b><span>Il vend tout seul si le cours descend trop bas.</span></div></li>
       </ul>
     </div>
   </div>
@@ -724,19 +749,18 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
       </div>
     </div>
     <div class="shelf" id="shelf">
-      <div class="cupc"><img src="img/cup-plastique.webp" alt="Coupe Plastique"><span>Plastique</span></div>
-      <div class="cupc"><img src="img/cup-marbre.webp" alt="Coupe Marbre"><span>Marbre</span></div>
-      <div class="cupc"><img src="img/cup-bronze.webp" alt="Coupe Bronze"><span>Bronze</span></div>
-      <div class="cupc"><img src="img/cup-argent.webp" alt="Coupe Argent"><span>Argent</span></div>
-      <div class="cupc"><img src="img/cup-or.webp" alt="Coupe Or"><span>Or</span></div>
-      <div class="cupc"><img src="img/cup-epique.webp" alt="Coupe Épique"><span>Épique</span></div>
-      <div class="cupc"><img src="img/cup-diamant.webp" alt="Coupe Diamant"><span>Diamant</span></div>
-      <div class="cupc"><img src="img/cup-champion.webp" alt="Coupe Champion"><span>Champion</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-plastique.webp" alt="Coupe Plastique"><span>Plastique</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-marbre.webp" alt="Coupe Marbre"><span>Marbre</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-bronze.webp" alt="Coupe Bronze"><span>Bronze</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-argent.webp" alt="Coupe Argent"><span>Argent</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-or.webp" alt="Coupe Or"><span>Or</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-epique.webp" alt="Coupe Épique"><span>Épique</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-diamant.webp" alt="Coupe Diamant"><span>Diamant</span></div>
+      <div class="cupc"><img loading="lazy" decoding="async" src="img/cup-champion.webp" alt="Coupe Champion"><span>Champion</span></div>
     </div>
     <div class="lfacts" data-reveal>
       <span class="pill"><b></b>Une manche par semaine, résultats le dimanche à midi</span>
       <span class="pill"><b></b>Classé sur ce que ton portefeuille gagne dans la semaine</span>
-      <span class="pill"><b></b>Les meilleurs Champions du mois entrent au Mur des champions</span>
     </div>
   </div>
 </section>
@@ -745,7 +769,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
 <section class="legends">
   <div class="wrap">
     <div class="legband" data-reveal>
-      <div class="faces"><img src="img/leg-buffett.webp" alt="Warren Buffett"><img src="img/leg-jobs.webp" alt="Steve Jobs"><img src="img/leg-niel.webp" alt="Xavier Niel"><img src="img/leg-bezos.webp" alt="Jeff Bezos"><img src="img/leg-jordan.webp" alt="Michael Jordan"></div>
+      <div class="faces"><img loading="lazy" decoding="async" src="img/leg-buffett.webp" alt="Warren Buffett"><img loading="lazy" decoding="async" src="img/leg-jobs.webp" alt="Steve Jobs"><img loading="lazy" decoding="async" src="img/leg-niel.webp" alt="Xavier Niel"><img loading="lazy" decoding="async" src="img/leg-bezos.webp" alt="Jeff Bezos"><img loading="lazy" decoding="async" src="img/leg-jordan.webp" alt="Michael Jordan"></div>
       <div><h3>Et les Légendes racontent leur parcours.</h3><p>Buffett, Jobs, Niel, Bezos et Jordan te racontent comment ils ont fait, puis un Vrai ou Bluff pour voir si t'as suivi.</p></div>
     </div>
   </div>
@@ -757,17 +781,17 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     <div class="sec-head center" data-reveal>
       <span class="eyebrow">Les infos importantes</span>
       <h2>Gratuit pour commencer.</h2>
-      <p>Tout le parcours de base est gratuit. Premium débloque le reste.</p>
+      <p>Tout le parcours est gratuit. Premium débloque le reste.</p>
     </div>
     <div class="pricing">
       <div class="plan" data-reveal>
         <h3>Gratuit</h3>
         <div class="price">0 €</div>
         <ul>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 leçon par jour</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Les 42 leçons de base</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4 leçons offertes, puis 1 par jour</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Les 54 leçons du parcours</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Un portefeuille virtuel de 3 lignes</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4 manches de Ligue</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>La Ligue jusqu'en Argent</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Le Feed et tes amis</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ta première Légende offerte</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E4F1DC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>2 gels de série en réserve</li>
@@ -782,22 +806,22 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
             <div class="price" id="priceOut">5,99 €<small class="muted"> /mois</small></div>
             <p class="muted then" id="priceThen" hidden>le premier mois, puis <span id="priceRegular">5,99 €</span> par mois</p>
           </div>
-          <div class="pro-nesto"><img src="img/fier.webp" alt=""></div>
+          <div class="pro-nesto"><img loading="lazy" decoding="async" src="img/fier.webp" alt=""></div>
         </div>
         <ul>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4 leçons par jour</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>15 leçons exclusives</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Les 6 leçons bonus</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Les 17 capsules historiques</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Les 10 leçons bonus</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Le Bilan final</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Toutes les Légendes</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Autant de lignes que tu veux</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>La recherche et les ordres</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Toutes les manches de Ligue</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>La Ligue après l'Argent</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6 gels de série en réserve</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>La révision du Dico</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFC94A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3D2C00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Le Comparateur</li>
         </ul>
-        <p class="muted" style="margin-top:auto;padding-top:20px;font-size:14px">Abonnement mensuel sans engagement, résiliable à tout moment depuis ton iPhone.</p>
+        <p class="muted" style="margin-top:auto;padding-top:20px;font-size:14px">Abonnement mensuel sans engagement, résiliable à tout moment depuis ton téléphone.</p>
       </div>
     </div>
 
@@ -819,7 +843,7 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   <div class="wrap">
     <h2 data-reveal>Nesto t'attend.</h2>
     <p data-reveal>Ta première leçon prend cinq minutes. La suite, c'est toi qui décides.</p>
-    <button class="final-nesto" id="finalNesto" type="button" aria-label="Faire pleuvoir des pièces" style="background:none;border:0;padding:0;display:block"><img src="img/pilote.webp" alt="Nesto au volant d'une voiture de course"></button>
+    <button class="final-nesto" id="finalNesto" type="button" aria-label="Faire pleuvoir des pièces" style="background:none;border:0;padding:0;display:block"><img loading="lazy" decoding="async" src="img/pilote.webp" alt="Nesto au volant d'une voiture de course"></button>
     <div class="cta-row">
       <a class="btn dark store-btn" id="storeBtn" href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.640 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.580-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg><span><small>Télécharger sur</small><b>l'App Store</b></span></a>
       <a class="btn dark play-btn" href="https://play.google.com/store/apps/details?id=com.artusdebaillon.cresko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D0FF" d="M3.6 1.9C3.2 2.2 3 2.7 3 3.3v17.4c0 .6.2 1.1.6 1.4L13.5 12z"/><path fill="#00F076" d="M16.8 8.7 5.4 2.1c-.7-.4-1.3-.4-1.8-.2L13.5 12z"/><path fill="#FF4B55" d="M16.8 15.3 5.4 21.9c-.7.4-1.3.4-1.8.2L13.5 12z"/><path fill="#FFD200" d="M20.7 10.9 16.8 8.7 13.5 12l3.3 3.3 3.9-2.2c1.1-.7 1.1-1.6 0-2.2z"/></svg><span><small>Télécharger sur</small><b>Google Play</b></span></a>
@@ -866,6 +890,15 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     if (APP_STORE_URL){ b.href = APP_STORE_URL; b.target = '_blank'; b.rel = 'noopener'; b.querySelector('small').textContent = 'Télécharger sur'; return; }
     b.addEventListener('click', function(e){ e.preventDefault(); coinRain(); toast("CRESKO arrive bientôt sur l'App Store. Nesto se prépare."); });
   });
+  /* Téléphone reconnu : son store seul, et « Télécharger » en haut y va directement.
+     Ordinateur, ou téléphone non reconnu : les deux boutons restent. */
+  (function(){
+    var ua = navigator.userAgent, os = /Android/i.test(ua) ? 'android' : /iPhone|iPod|iPad/i.test(ua) ? 'ios' : '';
+    if (!os) return;
+    document.documentElement.classList.add('os-'+os);
+    $('#navDl').href = $(os === 'android' ? '.play-btn' : '.store-btn').href;
+    $$('.play-btn, .store-btn').forEach(function(b){ b.removeAttribute('target'); });
+  })();
   $$('[data-todo]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); toast('Page bientôt en ligne.'); }); });
 
   var toastT;
