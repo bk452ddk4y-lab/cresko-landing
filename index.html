@@ -86,8 +86,7 @@ a{color:inherit}
 .btn.dark:not(.store-big) small{font-size:13px}
 @media (max-width:640px){.cta-row .btn.dark{width:min(100%,290px);justify-content:center;padding-inline:18px}
   /* les deux boutons empilés (téléphone non reconnu) : textes de même largeur, icônes alignées */
-  html:not(.os-ios):not(.os-android) .cta-row .btn.dark span{min-width:166px}
-  .facts span:nth-child(3){display:none}}
+  html:not(.os-ios):not(.os-android) .cta-row .btn.dark span{min-width:166px}}
 .btn.cream{--f:var(--card);--e:var(--edge);--t:var(--ink)}
 .btn.sun{--f:var(--sun);--e:var(--sun-deep);--t:#3D2C00}
 
@@ -125,7 +124,7 @@ a{color:inherit}
 .chip .co{color:var(--coral-deep)}
 .chip .gr{color:var(--green)}
 .hill{position:relative;z-index:4;margin-top:-70px;background:linear-gradient(180deg,var(--green) 0%, var(--green-dark) 100%);
-  --hr:90px;border-radius:50% 50% 0 0 / var(--hr) var(--hr) 0 0;padding:92px var(--gutter) 64px;color:#fff;text-align:center;
+  --hr:72px;border-radius:50% 50% 0 0 / calc(var(--hr)*var(--hk,1)) calc(var(--hr)*var(--hk,1)) 0 0;padding:92px var(--gutter) 64px;color:#fff;text-align:center;
   min-height:100vh;min-height:100svh}
 /* 13 oct. : le haut de page reste en place et le bloc vert monte par-dessus jusqu'à remplir l'écran */
 @supports (overflow:clip){
@@ -135,14 +134,11 @@ a{color:inherit}
 .hill h1{font-size:clamp(38px, 6vw, 74px);color:#fff;max-width:16ch;margin-inline:auto;text-shadow:0 3px 0 rgba(0,0,0,.12)}
 .hill p.lead{max-width:34rem;margin:18px auto 0;font-size:clamp(17px,1.6vw,20px);color:#EAF7E4;font-weight:700}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
-.rating{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:26px;color:var(--sun)}
-.rating .laurel{width:44px;height:68px;fill:currentColor;flex:none}
-.rating .flip{transform:scaleX(-1)}
-.rating .rt{display:flex;flex-direction:column;align-items:center}
-.rating b{font-family:var(--display);font-weight:800;font-size:38px;line-height:.8;padding-top:.16em;color:#fff}
-.rating .stars{display:flex;gap:2px;margin-top:4px}
-.rating .stars svg{width:15px;height:15px;fill:currentColor}
-.rating small{margin-top:5px;font-weight:800;font-size:12.5px;line-height:1;color:#EAF7E4}
+.rating{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;font-weight:800;font-size:17px;line-height:1;color:#EAF7E4}
+.rating svg{width:20px;height:20px;fill:var(--sun)}
+.rating .stars{display:inline-flex;gap:4px}
+.rating b{font-weight:900;color:#fff}
+.hill h1 .w{display:inline-block}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:20px;font-weight:800;font-size:14px;color:#D6F0CD}
 .facts span{display:inline-flex;align-items:center;gap:8px}
 .facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
@@ -190,30 +186,72 @@ section{position:relative}
 @media (max-width:1000px){.t-quiz{grid-column:span 6}.t-streak,.t-news{grid-column:span 3}}
 @media (max-width:640px){.bento>.tile{grid-column:span 6}}
 
-/* path */
-.path-box{position:relative;width:100%;aspect-ratio:1000/300;margin-top:26px;max-width:100%}
-.path-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:124px}
-.node .dot{width:clamp(38px,5vw,62px);height:clamp(38px,5vw,62px);border-radius:50%;background:var(--green);color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.2vw,28px);
-  display:grid;place-items:center;box-shadow:0 5px 0 var(--green-dark);line-height:1;padding-top:.1em}
-.node:last-child .dot{background:var(--sun);color:#3D2C00;box-shadow:0 5px 0 var(--sun-deep)}
-.node .lbl{font-weight:900;font-size:13.5px;line-height:1.2;text-align:center;color:var(--ink)}
-.rider{position:absolute;left:0;top:0;width:clamp(56px,7vw,96px);transform:translate(-50%,-88%);z-index:3;pointer-events:none}
-.chap-list{display:none;margin:20px 0 0;padding-left:1.3em;font-weight:800;columns:2;gap:24px}
-.chap-list li{margin-bottom:4px}
-@media (max-width:700px){.node{width:auto}.node .lbl{display:none}.chap-list{display:block}}
+/* le parcours : le bandeau de chapitre de l'app, et ses 8 dalles qui s'allument toutes seules */
+.chaps{margin-top:30px}
+.ch-ban{position:relative;height:118px;border-radius:24px;background:var(--m);box-shadow:0 6px 0 var(--d);transition:background-color .4s,box-shadow .4s;color:var(--t,#fff)}
+.ch-txt{position:absolute;left:22px;right:132px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.ch-txt .k{font-weight:900;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.ch-txt .t{font-family:var(--display);font-weight:800;font-size:clamp(25px,2.8vw,34px);line-height:1.08;text-wrap:balance}
+/* Nesto dépasse en haut du bandeau, mais ses pieds restent cachés derrière le bord bas */
+.ch-nesto{position:absolute;right:0;bottom:0;width:150px;height:150px;overflow:hidden;border-radius:0 0 24px 0;pointer-events:none}
+.ch-nesto img{position:absolute;right:14px;top:6px;height:172px;width:auto;visibility:hidden}
+.ch-nesto img.on{visibility:visible}
+.ch-road{position:relative;height:234px;margin-top:20px}
+.ch-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#C8E0BD;transition:background-color .25s}
+.ch-dot.on{background:var(--m)}
+.ch-b{position:absolute;width:76px;margin-left:-38px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
+.ch-b .o{position:relative;display:block;width:62px;height:70px;margin:0 auto}
+.ch-b .o::before{content:"";position:absolute;inset:-7px -7px -7px;border-radius:40px;border:4px solid var(--m);opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.ch-b .e,.ch-b .f{position:absolute;left:0;width:62px;height:62px;border-radius:50%;transition:background-color .3s,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.ch-b .e{top:8px;background:#B9D6AC}
+.ch-b .e::before{content:"";position:absolute;left:0;right:0;top:23px;height:9px;background:inherit}
+.ch-b .f{top:0;background:#D3E7C9;color:#7D9F72;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;padding-top:.14em}
+.ch-b .f::after{content:"";position:absolute;inset:6px;border-radius:50%;border:4px solid transparent;border-top-color:rgba(255,255,255,.5);transform:rotate(-38deg);clip-path:polygon(18% 0,82% 0,70% 50%,30% 50%)}
+.ch-b .f{transform:translateY(5px)}
+.ch-b.on .e{background:var(--d)}.ch-b.on .f{background:var(--m);color:var(--t,#fff);transform:none}
+.ch-b.now .o::before{opacity:.45;transform:none}
+.ch-b:active .f{transform:translateY(6px)}
+.ch-b:focus-visible{outline:none}.ch-b:focus-visible .o::before{opacity:1;transform:none}
+.ch-b .l{display:none}
+@media (max-width:640px){.ch-txt .g{display:none}}
+@media (max-width:359px){
+  .ch-b .o{transform:scale(.8)}
+  .ch-txt{left:18px;right:104px}.ch-txt .k{font-size:11px;letter-spacing:.06em}.ch-txt .t{font-size:21px}
+  .ch-nesto{width:112px;height:132px}.ch-nesto img{height:146px;right:2px}
+}
+@media (min-width:901px){
+  .ch-ban{height:140px}.ch-txt{left:32px;right:220px}
+  .ch-nesto{width:220px;height:182px}.ch-nesto img{height:212px;right:34px}
+  .ch-road{height:150px;margin-top:30px}
+  .ch-b{width:122px;margin-left:-61px}
+  .ch-b .l{display:block;margin-top:12px;font-weight:800;font-size:14px;line-height:1.25;color:var(--muted);text-wrap:balance}
+  .ch-b.now .l{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.chaps *{transition:none!important}}
 @media (max-width:600px){.chip-f{display:none}}
 @media (max-width:420px){.chap-list{columns:1}}
 
 /* quiz tile */
 .vb{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-top:22px}
-.vb-q{background:var(--card);border-radius:20px;padding:18px;border:1.5px solid #E3D4F3;box-shadow:0 4px 0 #DDCBF0;min-height:120px;display:flex;flex-direction:column;gap:10px}
-.vb-q .st{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.2}
-.vb-q .fb{font-size:14.5px;color:var(--muted);min-height:1.4em}
-.vb-q .fb.ok{color:var(--green-dark)}.vb-q .fb.ko{color:var(--coral-deep)}
-.vb-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.vb-btns .btn{padding:12px 20px;font-size:14px}
-.vb-nesto{width:clamp(96px,11vw,140px)}
+/* la carte se retourne pour de vrai ; deux cartes dorment dessous, comme un paquet */
+.vb-stack{position:relative;perspective:900px;margin-bottom:16px}
+.vb-stack::before,.vb-stack::after{content:"";position:absolute;inset:0;border-radius:20px;background:#FBF7FE;border:1.5px solid #E3D4F3;box-shadow:0 4px 0 #DDCBF0}
+.vb-stack::before{transform:translateY(16px) scale(.9)}
+.vb-stack::after{transform:translateY(8px) scale(.95)}
+.vb-card{position:relative;z-index:1;display:grid;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.vb-face{grid-area:1/1;min-height:176px;background:var(--card);border-radius:20px;padding:18px;border:1.5px solid #E3D4F3;box-shadow:0 4px 0 #DDCBF0;display:flex;flex-direction:column;gap:12px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vb-back{transform:rotateY(180deg);align-items:center;justify-content:center;text-align:center;--v:var(--green);--vd:var(--green-dark);border-color:var(--v);box-shadow:0 4px 0 var(--vd)}
+.vb-back.bluff{--v:var(--coral);--vd:var(--coral-deep)}
+.vb-front .st{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.22;margin-block:auto;text-wrap:balance}
+.stamp{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--vd);border:4px solid var(--v);border-radius:14px;padding:.34em .5em .2em;transform:rotate(-6deg)}
+.vb-back .fb{font-size:15.5px;line-height:1.45;font-weight:700;color:var(--ink)}
+.vb-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.vb-dots i{width:10px;height:10px;border-radius:50%;background:#DDCBF0}
+.vb-dots i.now{background:var(--lilac)}.vb-dots i.ok{background:var(--green)}.vb-dots i.ko{background:var(--coral)}
+.vb-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}
+.vb-btns .btn{padding:14px 12px;font-size:15px;justify-content:center;text-align:center}
+.vb-nesto{width:clamp(96px,11vw,140px);transform-origin:50% 100%}
 .vb-meta{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;color:var(--lilac-deep);letter-spacing:.06em;text-transform:uppercase;gap:12px;white-space:nowrap}
 /* tuile étroite : la question prend toute la largeur, Nesto passe au-dessus */
 .t-quiz{container-type:inline-size}
@@ -524,13 +562,22 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
    d'Instagram (écran plus court), et un seul store affiché quand on reconnaît le téléphone ── */
 .os-ios .play-btn,.os-android .store-btn{display:none}
 @media (max-width:640px){
-  .hill{padding-top:56px;--hr:70px}
-  .hill p.lead{margin-top:12px;line-height:1.45;text-wrap:balance}
+  .hill{padding-top:52px;--hr:40px}
+  /* le titre seul, en grand sur trois lignes, puis le bouton */
+  .hill h1{font-size:min(14vw,60px);line-height:.98}
+  .hill h1 .w{display:block}
+  .hill .facts{display:none}
+  /* sous « Scrolle » : le texte puis les cinq étoiles, au milieu de la place qui reste */
+  .hill{display:flex;flex-direction:column;align-items:center}
+  .hill .cta-row{width:100%}
+  .hill .scroll-hint{order:1;margin-top:26px}
+  .hill p.lead{order:2;margin:auto auto 0;padding-top:52px;font-size:21px;line-height:1.45;text-wrap:balance}
+  .hill .rating{order:3;margin:26px auto auto;flex-direction:column;gap:12px}
+  .hill .rating svg{width:34px;height:34px}
   .cta-row{margin-top:22px}
 }
 @media (max-width:350px){
   .wordmark{font-size:78px}
-  .hill h1{font-size:33px}
   .btn.store-big b{font-size:26px}
   .fiche .btn{padding-inline:12px;font-size:14px}
 }
@@ -543,6 +590,21 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   .rays{animation:none}
 }
 </style>
+<style>
+/* Arrivée (28 déc. 2026) : écran vert dès la première image, le temps que Nesto soit prêt.
+   La classe est retirée au départ de l'animation, ou au bout de 2,5 s si le script ne part pas. */
+/* le bas de la colline, visible seulement quand elle est remontée ; le hero le coupe le reste du temps */
+.hill::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:80vh;background:var(--green-dark);pointer-events:none}
+.intro body{background:var(--green)}
+.intro .hero{background:var(--green)}
+.intro .nav,.intro .stage,.intro .hill>*{visibility:hidden}
+</style>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
+  document.documentElement.classList.add('intro');
+  setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 2500);
+}
+</script>
 </head>
 <body>
 
@@ -586,14 +648,14 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   </div>
 
   <div class="hill">
-    <h1 id="heroTitle">Apprends à investir en t'amusant.</h1>
-    <p class="lead">Bourse, ETF, intérêts composés, arnaques à éviter : des leçons de 5 minutes, des mini-jeux, et Nesto pour t'accompagner jusqu'au bout.</p>
+    <h1 id="heroTitle"><span class="w">Apprends</span> <span class="w">à investir</span> <span class="w">en t'amusant.</span></h1>
+    <p class="lead">Bourse, ETF, intérêts composés, arnaques à éviter&nbsp;: des leçons de 5 minutes, des mini-jeux, et Nesto pour t'accompagner jusqu'au bout.</p>
     <div class="cta-row">
       <a class="btn dark store-btn store-big" href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg><span><small>Télécharger sur</small><b>l'App Store</b></span></a>
       <a class="btn dark play-btn store-big" href="https://play.google.com/store/apps/details?id=com.artusdebaillon.cresko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D0FF" d="M3.6 1.9C3.2 2.2 3 2.7 3 3.3v17.4c0 .6.2 1.1.6 1.4L13.5 12z"/><path fill="#00F076" d="M16.8 8.7 5.4 2.1c-.7-.4-1.3-.4-1.8-.2L13.5 12z"/><path fill="#FF4B55" d="M16.8 15.3 5.4 21.9c-.7.4-1.3.4-1.8.2L13.5 12z"/><path fill="#FFD200" d="M20.7 10.9 16.8 8.7 13.5 12l3.3 3.3 3.9-2.2c1.1-.7 1.1-1.6 0-2.2z"/></svg><span><small>Télécharger sur</small><b>Google Play</b></span></a>
     </div>
     <!-- Note relevée sur l'App Store France le 28 déc. 2026 (18 notes) : à remettre à jour si elle change. -->
-    <div class="rating" role="img" aria-label="Noté 5 sur 5 sur l'App Store"><svg class="laurel" viewBox="0 0 44 68" aria-hidden="true"><path d="M37.0 62.6A29 29 0 0 1 24.1 11.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path transform="translate(30.2 60.5) rotate(170) scale(1.02)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(27.1 58.9) rotate(247) scale(0.88 -0.88)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(21.9 54.9) rotate(190) scale(0.97)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(19.5 52.3) rotate(267) scale(0.83 -0.83)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(15.9 46.7) rotate(210) scale(0.92)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(14.6 43.4) rotate(287) scale(0.79 -0.79)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.2 37.0) rotate(230) scale(0.87)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.0 33.5) rotate(307) scale(0.75 -0.75)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.9 27.0) rotate(250) scale(0.82)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(14.9 23.6) rotate(327) scale(0.71 -0.71)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(18.0 17.8) rotate(270) scale(0.77)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(20.1 15.0) rotate(347) scale(0.66 -0.66)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(24.1 11.1) rotate(322) scale(.75)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/></svg><div class="rt"><b>5/5</b><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg></span><small>App Store</small></div><svg class="laurel flip" viewBox="0 0 44 68" aria-hidden="true"><path d="M37.0 62.6A29 29 0 0 1 24.1 11.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path transform="translate(30.2 60.5) rotate(170) scale(1.02)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(27.1 58.9) rotate(247) scale(0.88 -0.88)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(21.9 54.9) rotate(190) scale(0.97)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(19.5 52.3) rotate(267) scale(0.83 -0.83)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(15.9 46.7) rotate(210) scale(0.92)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(14.6 43.4) rotate(287) scale(0.79 -0.79)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.2 37.0) rotate(230) scale(0.87)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.0 33.5) rotate(307) scale(0.75 -0.75)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(13.9 27.0) rotate(250) scale(0.82)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(14.9 23.6) rotate(327) scale(0.71 -0.71)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(18.0 17.8) rotate(270) scale(0.77)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(20.1 15.0) rotate(347) scale(0.66 -0.66)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/><path transform="translate(24.1 11.1) rotate(322) scale(.75)" d="M0 0C2.5-3.6 8-4.4 12.5-1.2 8.5 2.6 3 2.8 0 0z"/></svg></div>
+    <div class="rating"><span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.2 6.8.9-5 4.7 1.3 6.8L12 17.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z"/></svg></span><span><b>5/5</b> App Store</span></div>
     <div class="facts"><span>Gratuit pour commencer</span><span>5 minutes par jour</span><span>100 % en français</span></div>
     <a class="scroll-hint" href="#mission" aria-label="Descendre"><i></i>Scrolle</a>
   </div>
@@ -634,12 +696,9 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
         <h3>8 chapitres, de zéro à expert.</h3>
         <p class="d">54 leçons dans l'ordre où tu en as besoin : d'abord comprendre, ensuite te défendre, puis passer à l'action.</p>
         <div class="mini"><img loading="lazy" decoding="async" src="img/apprenant.webp" alt=""><div><b>Des leçons super courtes</b><span>5 minutes, une seule idée, un exemple chiffré, quelques questions et un mini-jeu.</span></div></div>
-        <div class="path-box" id="pathBox">
-          <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <path id="trailBg" d="M40 210 C 150 210, 170 80, 230 80 S 330 220, 420 220 S 540 70, 610 70 S 720 230, 800 220 S 910 90, 960 90" fill="none" stroke="#C8E0BD" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
-            <path id="trail" d="M40 210 C 150 210, 170 80, 230 80 S 330 220, 420 220 S 540 70, 610 70 S 720 230, 800 220 S 910 90, 960 90" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
-          </svg>
-          <img loading="lazy" decoding="async" class="rider" id="rider" src="img/motive.webp" alt="">
+        <div class="chaps" id="chaps">
+          <div class="ch-ban" aria-live="off"><div class="ch-txt"><span class="k"></span><span class="t"></span></div><div class="ch-nesto"></div></div>
+          <div class="ch-road" role="group" aria-label="Les 8 chapitres"></div>
         </div>
       </article>
 
@@ -648,13 +707,21 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
         <span class="kicker">Essaie, là, maintenant</span>
         <h3>Vrai ou Bluff ?</h3>
         <div class="vb">
-          <div class="vb-q" aria-live="polite">
-            <div class="vb-meta"><span id="vbCount">1 / 5</span><span id="vbScore">0 point</span></div>
-            <div class="st" id="vbStatement"></div>
-            <div class="fb" id="vbFeedback"></div>
+          <div class="vb-stack">
+            <div class="vb-card" id="vbCard">
+              <div class="vb-face vb-front">
+                <div class="vb-meta"><span id="vbCount">1 / 5</span></div>
+                <div class="st" id="vbStatement"></div>
+              </div>
+              <div class="vb-face vb-back" aria-live="polite">
+                <span class="stamp" id="vbStamp"></span>
+                <div class="fb" id="vbFeedback"></div>
+              </div>
+            </div>
           </div>
           <img loading="lazy" decoding="async" class="vb-nesto" id="vbNesto" src="img/reflechi.webp" alt="">
         </div>
+        <div class="vb-dots" id="vbDots" aria-hidden="true"></div>
         <div class="vb-btns" id="vbBtns">
           <button class="btn" type="button" data-a="1">Vrai</button>
           <button class="btn" type="button" data-a="0" style="--f:var(--coral);--e:var(--coral-deep)">Bluff</button>
@@ -958,33 +1025,120 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     {s:"Les pièces en euro sont identiques dans tous les pays de la zone euro.", a:0, e:"Bluff. Une face est commune, l'autre change selon le pays. Et toutes marchent partout."},
     {s:"Une entreprise qui vend beaucoup gagne forcément beaucoup d'argent.", a:0, e:"Bluff. Ce qui compte, c'est ce qui reste une fois tous les coûts payés : le bénéfice."}
   ];
-  var vbI = 0, vbScore = 0, vbLocked = false;
-  var vbNesto = $('#vbNesto');
-  function swapImg(img, src){
-    if (!hasGsap || reduced){ img.src = src; return; }
-    gsap.to(img,{scale:.7,opacity:0,duration:.15,ease:'power2.in',onComplete:function(){ img.src = src; gsap.to(img,{scale:1,opacity:1,duration:.5,ease:'elastic.out(1,.5)'}); }});
+  var vbI = 0, vbScore = 0, vbLocked = false, vbAnim = hasGsap && !reduced;
+  var vbNesto = $('#vbNesto'), vbCard = $('#vbCard'), vbBack = $('.vb-back'), vbBtns = $('#vbBtns'), vbDots = $('#vbDots');
+  VB.forEach(function(){ vbDots.appendChild(document.createElement('i')); });
+  // les trois poses sont chargées avant d'en avoir besoin : jamais de Nesto qui clignote
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e, o){ if (!e[0].isIntersecting) return; o.disconnect();
+    ['img/eureka.webp','img/choque.webp'].forEach(function(u){ (new Image()).src = u; }); },{rootMargin:'600px'}).observe(vbCard);
+  // Nesto se tasse, change de pose au plus bas, puis saute : jamais de fondu fantôme
+  function vbPose(src, how){
+    if (!vbAnim){ vbNesto.src = src; return; }
+    gsap.killTweensOf(vbNesto);
+    var tl = gsap.timeline().to(vbNesto,{scaleY:.8, duration:.11, ease:'power2.in'}).add(function(){ vbNesto.src = src; });
+    if (how === 'saut') tl.to(vbNesto,{scaleY:1, y:-34, duration:.24, ease:'power2.out'}).to(vbNesto,{y:0, duration:.2, ease:'power2.in'}).to(vbNesto,{scaleY:.9, duration:.07}).to(vbNesto,{scaleY:1, duration:.2, ease:'power2.out'});
+    else if (how === 'recul') tl.to(vbNesto,{scaleY:1, x:12, rotation:5, duration:.13, ease:'power3.out'}).to(vbNesto,{x:0, rotation:0, duration:.55, ease:'elastic.out(1,.45)'});
+    else tl.to(vbNesto,{scaleY:1, duration:.25, ease:'power2.out'});
   }
-  function vbShow(){
-    var q = VB[vbI];
-    $('#vbStatement').textContent = q.s; $('#vbFeedback').textContent=''; $('#vbFeedback').className='fb';
-    $('#vbCount').textContent = (vbI+1)+' / '+VB.length;
-    swapImg(vbNesto, 'img/reflechi.webp');
-    $('#vbBtns').innerHTML = '<button class="btn" type="button" data-a="1">Vrai</button><button class="btn" type="button" data-a="0" style="--f:var(--coral);--e:var(--coral-deep)">Bluff</button>';
+  var vbTl = null;
+  function vbFill(){
     vbLocked = false;
+    $('#vbStatement').textContent = VB[vbI].s; $('#vbFeedback').textContent = ''; $('#vbStamp').textContent = '';
+    $('#vbCount').textContent = (vbI+1)+' / '+VB.length;
+    vbDots.children[vbI].className = 'now';
+    vbBtns.innerHTML = '<button class="btn" type="button" data-a="1">Vrai</button><button class="btn" type="button" data-a="0" style="--f:var(--coral);--e:var(--coral-deep)">Bluff</button>';
   }
-  $('#vbBtns').addEventListener('click', function(e){
+  function vbNext(){
+    if (vbLocked) return; vbLocked = true; if (vbTl) vbTl.progress(1);
+    vbI = (vbI+1) % VB.length;
+    if (vbI === 0){ vbScore = 0; $$('i', vbDots).forEach(function(d){ d.className = ''; }); }
+    vbPose('img/reflechi.webp');
+    if (!vbAnim){ vbFill(); vbCard.style.transform = ''; vbLocked = false; return; }
+    // la carte part sur le côté, la suivante monte du paquet
+    vbTl = gsap.timeline()
+      .to(vbCard,{x:-Math.min(window.innerWidth, 520), rotation:-16, duration:.3, ease:'power2.in'})
+      .set(vbCard,{x:0, rotation:0, rotationY:0, y:8, scale:.95})
+      .add(vbFill)
+      .to(vbCard,{y:0, scale:1, duration:.3, ease:'power3.out'})
+      .fromTo('#vbStatement',{y:10, opacity:0},{y:0, opacity:1, duration:.25, ease:'power2.out'}, '<.04')
+      .fromTo(vbBtns,{y:14, opacity:0},{y:0, opacity:1, duration:.25, ease:'power2.out'}, '<');
+  }
+  function vbAnswer(b){
+    if (vbLocked) return; vbLocked = true; if (vbTl) vbTl.progress(1);
+    var q = VB[vbI], ok = +b.dataset.a === q.a, last = vbI === VB.length-1, stamp = $('#vbStamp');
+    if (ok) vbScore++;
+    vbBack.classList.toggle('bluff', !q.a);
+    stamp.textContent = q.a ? 'Vrai' : 'Bluff';
+    $('#vbFeedback').textContent = (ok ? 'Bien vu. ' : 'Raté. ') + q.e.replace(/^(Vrai|Bluff)\. /, '');
+    function done(){
+      vbDots.children[vbI].className = ok ? 'ok' : 'ko';
+      vbBtns.innerHTML = '<button class="btn '+(last?'sun':'')+'" type="button" data-next="1">'+(last ? (vbScore+' / '+VB.length+' · Rejouer') : 'Suivante')+'</button>';
+    }
+    if (!vbAnim){ vbCard.style.transform = 'rotateY(180deg)'; vbPose(ok ? 'img/eureka.webp' : 'img/choque.webp'); done(); vbLocked = false; return; }
+    // la carte se soulève, se retourne du côté du bouton touché, se repose, et le tampon frappe
+    vbTl = gsap.timeline()
+      .to(vbCard,{rotationY:+b.dataset.a ? -180 : 180, duration:.55, ease:'power2.inOut'})
+      .to(vbCard,{y:-16, duration:.27, ease:'power2.out'}, 0).to(vbCard,{y:0, duration:.28, ease:'power2.in'}, .27)
+      .fromTo('#vbFeedback',{opacity:0, y:8},{opacity:1, y:0, duration:.3, ease:'power2.out'}, .72)
+      .fromTo(stamp,{opacity:0, y:-46, rotation:-26},{opacity:1, y:0, rotation:-6, duration:.2, ease:'power3.in'}, .46)
+      .add(function(){
+        done(); vbLocked = false; gsap.from(vbBtns.children,{y:14, opacity:0, duration:.25, ease:'power2.out'});
+        vbPose(ok ? 'img/eureka.webp' : 'img/choque.webp', ok ? 'saut' : 'recul');
+        if (ok){ var r = stamp.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 12, '+10 XP'); }
+      }, .66)
+      .to(vbCard, ok ? {y:5, duration:.06, yoyo:true, repeat:1} : {keyframes:{x:[0,-9,8,-6,4,0]}, duration:.38}, .66);
+  }
+  vbBtns.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.next){ vbI = (vbI+1) % VB.length; if (vbI===0) vbScore = 0; $('#vbScore').textContent = vbScore+' point'+(vbScore>1?'s':''); vbShow(); return; }
-    if (vbLocked) return; vbLocked = true;
-    var q = VB[vbI], ok = +b.dataset.a === q.a, fb = $('#vbFeedback');
-    fb.textContent = q.e; fb.className = 'fb ' + (ok?'ok':'ko');
-    if (ok){ vbScore++; var r = b.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 10, '+10 XP'); }
-    $('#vbScore').textContent = vbScore+' point'+(vbScore>1?'s':'');
-    swapImg(vbNesto, ok ? 'img/eureka.webp' : 'img/choque.webp');
-    var last = vbI === VB.length-1;
-    $('#vbBtns').innerHTML = '<button class="btn '+(last?'sun':'')+'" type="button" data-next="1">'+(last ? (vbScore+' / '+VB.length+' · Rejouer') : 'Suivante')+'</button>';
+    if (b.dataset.next) vbNext(); else vbAnswer(b);
   });
-  vbShow();
+  vbFill();
+
+  /* ── Le parcours : le chapitre avance tout seul, un toucher sur une dalle choisit ── */
+  (function(){
+    var root = $('#chaps'), ban = $('.ch-ban', root), txt = $('.ch-txt', root), hold = $('.ch-nesto', root), road = $('.ch-road', root);
+    var G = ['#16A34A','#0F7A35'], T = ['#1E9C85','#14705F'], C = [
+      ['Comprendre','Les bases',G,'aventurier'], ['Acheter','Les bases',G,'concentre'],
+      ['Faire travailler ton argent',0,['#3A97CC','#25709B'],'malin'], ['Se défendre',0,['#F97C50','#DB5F35'],'sceptique'],
+      ['Où ranger ton argent',0,['#FFC94A','#E3A81C','#4A3300'],'argent'], ["Passer à l'action",0,['#9A6BCB','#7747B3'],'cool'],
+      ['Construire','Niveau expert',T,'zen'], ['Aller plus loin','Niveau expert',T,'determine']];
+    function paint(el, c){ el.style.setProperty('--m', c[0]); el.style.setProperty('--d', c[1]); if (c[2]) el.style.setProperty('--t', c[2]); else el.style.removeProperty('--t'); }
+    var imgs = C.map(function(c){ var m = document.createElement('img'); m.alt = ''; m.dataset.src = 'img/ch-'+c[3]+'.webp'; hold.appendChild(m); return m; });
+    var btns = C.map(function(c, i){ var b = document.createElement('button'); b.type = 'button'; b.className = 'ch-b'; paint(b, c[2]);
+      b.setAttribute('aria-label', 'Chapitre '+(i+1)+' : '+c[0]); b.innerHTML = '<span class="o"><span class="e"></span><span class="f">'+(i+1)+'</span></span><span class="l">'+c[0]+'</span>';
+      b.addEventListener('click', function(){ show(i); wait(7000); }); road.appendChild(b); return b; });
+    var dots = [], cur = -1, timer = 0, seen = false;
+    // un serpentin sur téléphone (4 dalles, puis 4 qui reviennent), une seule vague sur ordinateur
+    function layout(){
+      var W = road.clientWidth, wide = window.innerWidth > 900, P = C.map(function(_, i){
+        if (wide) return [W*(i+.5)/8, 44+(i%2 ? 20 : 0)];
+        var c = i < 4 ? i : 7-i, pad = 38; return [pad+(W-2*pad)*c/3, (i < 4 ? 40 : 166)+(c%2 ? 22 : 0)]; });
+      dots.forEach(function(d){ d.remove(); }); dots = [];
+      P.forEach(function(p, i){ btns[i].style.left = p[0]+'px'; btns[i].style.top = (p[1]-31)+'px'; });
+      for (var i=0;i<7;i++){ var a = P[i], b = P[i+1], turn = !wide && i === 3, L = Math.hypot(b[0]-a[0], b[1]-a[1])-(W < 260 ? 66 : 84), n = Math.max(1, Math.floor(L/15)+1);
+        for (var j=0;j<n;j++){ var t = .5+(n === 1 ? 0 : (j/(n-1)-.5)*(n-1)*15/Math.hypot(b[0]-a[0], b[1]-a[1])), d = document.createElement('span'); d.className = 'ch-dot'; paint(d, C[i][2]);
+          d.style.left = (a[0]+(b[0]-a[0])*t)+'px'; d.style.top = (a[1]+(b[1]-a[1])*t+4)+'px'; d.style.transitionDelay = j*.05+'s'; d._i = i; d.className += i < cur ? ' on' : ''; road.insertBefore(d, road.firstChild); dots.push(d); } }
+    }
+    function show(n){
+      if (n === cur) return; var first = cur < 0; cur = n; var c = C[n], anim = hasGsap && !reduced;
+      paint(ban, c[2]);
+      btns.forEach(function(b, i){ b.classList.toggle('on', i <= n); b.classList.toggle('now', i === n); if (i === n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+      dots.forEach(function(d){ d.classList.toggle('on', d._i < n); });
+      txt.children[0].innerHTML = 'Chapitre '+(n+1)+(c[1] ? '<span class="g"> · '+c[1]+'</span>' : ''); txt.children[1].textContent = c[0];
+      imgs.forEach(function(m, i){ m.classList.toggle('on', i === n); });
+      if (!anim || first) return;
+      gsap.fromTo(txt.children,{x:22, opacity:0},{x:0, opacity:1, duration:.4, stagger:.05, ease:'power3.out', overwrite:true});
+      gsap.fromTo(imgs[n],{yPercent:85},{yPercent:0, duration:.55, ease:'back.out(1.5)', overwrite:true});
+      gsap.fromTo($('.o', btns[n]),{y:0},{keyframes:{y:[0,-13,0,-4,0]}, duration:.6, ease:'none', overwrite:true});
+    }
+    function wait(ms){ clearTimeout(timer); if (seen && !reduced) timer = setTimeout(function(){ show((cur+1)%8); wait(cur === 7 ? 3600 : 2100); }, ms); }
+    layout(); show(0);
+    window.addEventListener('resize', layout);
+    if (!('IntersectionObserver' in window)){ imgs.forEach(function(m){ m.src = m.dataset.src; }); return; }
+    new IntersectionObserver(function(e, o){ if (!e[0].isIntersecting) return; o.disconnect(); imgs.forEach(function(m){ m.src = m.dataset.src; }); },{rootMargin:'900px'}).observe(root);
+    // rien ne tourne quand le bloc est hors de l'écran
+    new IntersectionObserver(function(e){ seen = e[e.length-1].isIntersecting; if (seen) wait(1100); else clearTimeout(timer); },{threshold:.35}).observe(root);
+  })();
 
   /* ── Prix ── */
   // UN SEUL ABONNEMENT (7 oct. 2026). L'offre de lancement (4,99 € le premier mois)
@@ -1207,17 +1361,61 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   var letters = $$('#wordmark span');
   var floats = $$('.float');
   if (!reduced){
-    var intro = gsap.timeline({defaults:{ease:'back.out(2.2)'}});
-    intro.from(letters,{yPercent:-130, opacity:0, duration:.9, stagger:.07, ease:'bounce.out'})
-         .from('#nestoHero img',{y:160, scale:.6, opacity:0, duration:1, ease:'elastic.out(1,.55)'}, .35)
-         .from(floats,{scale:0, opacity:0, duration:.6, stagger:.06}, .7)
-         .from('.hill h1, .hill .lead, .hill .cta-row, .hill .facts',{y:30, opacity:0, duration:.7, stagger:.08, ease:'power3.out'}, .6);
+    /* L'arrivée, une seule histoire : la colline verte couvre l'écran, elle descend, Nesto bondit de
+       derrière, le nom et les objets jaillissent avec lui, puis titre, bouton et note se posent.
+       Le bouton est là à 1,3 s. Aucune échelle au-dessus de 1 (le texte resterait flou). */
+    var root = document.documentElement;
+    var playIntro = function(){
+      if (!root.classList.contains('intro') || window.scrollY > 10){ root.classList.remove('intro'); return; }
+      var img = $('#nestoHero img'), hill = $('.hill');
+      var box = function(el){ var q = el.getBoundingClientRect(); return {x:q.left+q.width/2, y:q.top+q.height/2, h:q.height, t:q.top}; };
+      var n = box(nestoHero), top = box(hill).t;
+      var from = floats.map(function(f){ var q = box(f); return {x:n.x-q.x, y:n.y-q.y+40}; });
+      var tl = gsap.timeline();
+      // le fond de page (visible sous l'heure du téléphone) reste vert tant que la colline couvre le haut
+      document.body.style.background = 'var(--green)';
+      tl.call(function(){ document.body.style.background = ''; }, null, .36);
+      tl.fromTo(hill,{y:-top-14},{y:0, duration:.8, ease:'expo.inOut', clearProps:'transform'}, 0)
+        .from('#nav',{y:-90, duration:.6, ease:'power3.out', clearProps:'transform'}, .75)
+        // Nesto : il part de derrière la colline, monte plus haut que sa place, retombe et s'écrase un peu
+        .set(img,{transformOrigin:'50% 100%'}, 0)
+        .fromTo(img,{y:n.h*1.05},{y:-46, duration:.5, ease:'power3.out'}, .42)
+        .to(img,{y:0, duration:.26, ease:'power2.in'}, .92)
+        .to(img,{scaleY:.93, duration:.09, ease:'power1.out'}, 1.18)
+        .to(img,{scaleY:1, duration:.6, ease:'elastic.out(1,.45)'}, 1.27)
+        // le nom sort de derrière la colline, du centre vers les bords
+        .from(letters,{y:function(){ return top + 120; }, rotation:function(k){ return (k-2.5)*7; }, duration:.75, ease:'back.out(1.5)', stagger:{each:.05, from:'center'}}, .46);
+      floats.forEach(function(f, k){
+        var at = .62 + k*.035;
+        tl.fromTo(f,{x:from[k].x},{x:0, duration:.8, ease:'power2.out'}, at)
+          .fromTo(f,{y:from[k].y},{y:0, duration:.8, ease:'back.out(2.4)'}, at)
+          .fromTo(f,{scale:.15, rotation:k%2?-160:160},{scale:1, rotation:0, duration:.7, ease:'power2.out'}, at)
+          .fromTo(f,{autoAlpha:0},{autoAlpha:1, duration:.08}, at);
+      });
+      tl.from('.hill h1 .w',{y:46, autoAlpha:0, duration:.55, stagger:.09, ease:'back.out(1.6)'}, .78)
+        .from('.hill .cta-row',{y:54, autoAlpha:0, duration:.55, ease:'back.out(1.8)'}, 1.02)
+        .from('.hill .facts',{y:16, autoAlpha:0, duration:.4, ease:'power3.out'}, 1.3)
+        .from('.hill .scroll-hint',{autoAlpha:0, duration:.5}, 1.5)
+        // le petit flottement commence quand il s'est posé
+        .to(img,{y:-12, duration:1.8, repeat:-1, yoyo:true, ease:'sine.inOut'}, 1.95);
+      root.classList.remove('intro');
+    };
+    // le texte puis les étoiles, une par une, quand on les atteint en défilant
+    gsap.from('.hill .lead',{y:34, autoAlpha:0, duration:.7, ease:'power3.out', scrollTrigger:{trigger:'.hill .lead', start:'top 90%'}});
+    gsap.timeline({scrollTrigger:{trigger:'.hill .rating', start:'top 90%'}})
+      .from('.hill .rating svg',{scale:0, rotation:-120, duration:.55, stagger:.1, ease:'power3.out'}, .15)
+      .from('.hill .rating > span:last-child',{y:12, autoAlpha:0, duration:.4, ease:'power3.out'}, .7);
+    // on attend l'image de Nesto et la police, mais jamais plus de 1,2 s
+    var heroImg = $('#nestoHero img');
+    Promise.race([
+      Promise.all([heroImg.decode ? heroImg.decode().catch(function(){}) : 0, document.fonts ? document.fonts.load("800 40px 'Baloo 2'").catch(function(){}) : 0]),
+      new Promise(function(ok){ setTimeout(ok, 1200); })
+    ]).then(playIntro);
 
     // léger flottement permanent
     floats.forEach(function(f, i){
       gsap.to(f.firstElementChild,{y:(i%2?-1:1)*(10+Math.random()*10), duration:2+Math.random()*1.6, repeat:-1, yoyo:true, ease:'sine.inOut', delay:Math.random()});
     });
-    gsap.to('#nestoHero img',{y:-12, duration:1.8, repeat:-1, yoyo:true, ease:'sine.inOut', delay:1.4});
 
     // parallaxe souris
     var stage = $('#stage');
@@ -1232,13 +1430,25 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     }
 
     // au scroll : les lettres s'écartent, Nesto s'élève, les objets s'envolent
-    var heroTl = gsap.timeline({scrollTrigger:{trigger:'.hill', start:0, end:'top top', scrub:.6}});
+    var heroTl = gsap.timeline({paused:true});
     // le mot reste entier : il descend plus lentement que la page (parallaxe) et s'efface, Nesto monte devant
-    heroTl.to('#wordmark',{yPercent:45, scale:.9, opacity:0, ease:'none'}, 0);
+    heroTl.to('#wordmark',{yPercent:45, scale:.9, ease:'none'}, 0);
+    // effacé à mi-chemin : ses lettres vertes ne dépassent jamais derrière la colline
+    heroTl.to('#wordmark',{opacity:0, duration:.25, ease:'none'}, 0);
     heroTl.to('#nestoHero',{yPercent:-22, ease:'none'}, 0);
     floats.forEach(function(f){ heroTl.to(f.firstElementChild,{yPercent:(+f.dataset.speed)*420, ease:'none'}, 0); });
-    // le bloc vert s'aplatit en montant, pour remplir tout l'écran une fois en haut
-    gsap.fromTo('.hill',{'--hr':'90px'},{'--hr':'0px', ease:'none', scrollTrigger:{trigger:'.hill', start:0, end:'top top', scrub:true}});
+    /* La courbe de la colline dépend SEULEMENT de l'endroit où elle est à l'écran, recalculé à chaque
+       image : ronde à sa place, plate quand elle touche la barre du haut. Rien à rattraper, donc
+       jamais en retard, même en montant et descendant très vite. Vaut aussi pendant l'arrivée. */
+    var hillEl = $('.hill'), navEl = $('#nav'), lastK = -1, lastP = -1;
+    gsap.ticker.add(function(){
+      var rest = hillEl.offsetTop, flat = navEl.offsetHeight;
+      var k = (hillEl.getBoundingClientRect().top - flat) / (rest - flat);
+      k = Math.round(Math.max(0, Math.min(1, k)) * 1000) / 1000;
+      if (k !== lastK){ lastK = k; hillEl.style.setProperty('--hk', k); }
+      var q = Math.max(0, Math.min(1, window.scrollY / rest));
+      if (q !== lastP){ lastP = q; heroTl.progress(q); }
+    });
   }
 
   /* ── Ticker : vitesse liée au scroll ── */
@@ -1256,36 +1466,6 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
     if (reduced) return;
     gsap.from(el,{y:50, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
   });
-
-  /* ── Parcours : chemin + Nesto qui avance ── */
-  var trail = $('#trail'), len = trail.getTotalLength(), box = $('#pathBox'), rider = $('#rider');
-  var NAMES = ['Comprendre','Acheter','Faire travailler ton argent','Se défendre','Où ranger ton argent',"Passer à l'action",'Construire','Aller plus loin'];
-  var fr = [0, 1/7, 2/7, 3/7, 4/7, 5/7, 6/7, 1];
-  fr.forEach(function(f, i){
-    var p = trail.getPointAtLength(f*len);
-    var n = document.createElement('div'); n.className='node';
-    n.style.left = (p.x/10)+'%'; n.style.top = (p.y/3)+'%';
-    n.innerHTML = '<span class="dot">'+(i+1)+'</span>';
-    if (i%2===1){ n.style.flexDirection='column-reverse'; }
-    box.appendChild(n);
-  });
-  var nodes = $$('.node', box);
-  // on révèle le tracé vert avec un masque qui suit la longueur
-  var maskPath = trail.cloneNode(); maskPath.removeAttribute('id'); maskPath.setAttribute('stroke','#fff'); maskPath.setAttribute('stroke-dasharray', len+' '+len); maskPath.setAttribute('stroke-dashoffset', len); maskPath.setAttribute('stroke-width','16');
-  var mask = document.createElementNS('http://www.w3.org/2000/svg','mask'); mask.id='trailMask'; mask.setAttribute('maskUnits','userSpaceOnUse');
-  mask.appendChild(maskPath); trail.ownerSVGElement.insertBefore(mask, trail.ownerSVGElement.firstChild);
-  trail.setAttribute('mask','url(#trailMask)');
-  var prog = {t:0};
-  function placeRider(){
-    var p = trail.getPointAtLength(prog.t*len);
-    rider.style.left = (p.x/10)+'%'; rider.style.top = (p.y/3)+'%';
-    maskPath.setAttribute('stroke-dashoffset', len*(1-prog.t));
-    nodes.forEach(function(n,i){ var on = prog.t >= fr[i]-.01; if (on !== n._on){ n._on = on; gsap.to(n.firstElementChild,{scale:on?1:.6, opacity:on?1:.45, duration:.45, ease:on?'back.out(3)':'power1.out'}); } });
-  }
-  nodes.forEach(function(n){ n._on = null; });
-  placeRider();
-  if (reduced){ prog.t = 1; placeRider(); }
-  else gsap.to(prog,{t:1, ease:'none', onUpdate:placeRider, scrollTrigger:{trigger:box, start:'top 85%', end:'bottom 35%', scrub:.8}});
 
   /* ── Série : compteur + trophées ── */
   var sc = {n:0};
