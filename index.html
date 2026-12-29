@@ -961,6 +961,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var fx = $('#fx');
 
+  /* ── Suivi des pubs : d'où vient le téléchargement ──
+     Le nom de campagne part dans le lien du store (compté par App Store Connect et la Play Console).
+     Rien n'est gardé sur l'appareil, aucun traceur.
+     cresko.fr/meta ouvre /?c=meta ; sinon, arrivée depuis Instagram → « instagram » ; sinon « site ».
+     APPLE_PT : le nombre après « pt= » dans un lien de campagne App Store Connect. Vide = lien Apple normal. */
+  var APPLE_PT = '129574546';
+  var campaign = (function(){
+    var c = new URLSearchParams(location.search).get('c') || '';
+    if (/^[a-z0-9-]{1,30}$/.test(c)) return c;
+    return /Instagram/.test(navigator.userAgent) ? 'instagram' : 'site';
+  })();
+  if (APPLE_PT) APP_STORE_URL += '?pt=' + APPLE_PT + '&ct=' + campaign + '&mt=8';
+  $$('a[href*="play.google.com"]').forEach(function(a){
+    a.href += '&referrer=' + encodeURIComponent('utm_source=' + campaign + '&utm_medium=web&utm_campaign=' + campaign);
+  });
+
   /* ── App Store ── */
   $$('.store-btn').forEach(function(b){
     if (APP_STORE_URL){ b.href = APP_STORE_URL; b.target = '_blank'; b.rel = 'noopener'; b.querySelector('small').textContent = 'Télécharger sur'; return; }
