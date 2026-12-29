@@ -23,18 +23,34 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Baloo2_800ExtraBold.woff2" crossorigin>
 <link rel="preload" as="image" href="img/nesto-saute.webp" fetchpriority="high">
+<link rel="preload" as="script" href="/vendor/gsap.min.js">
+<link rel="preload" as="script" href="/vendor/ScrollTrigger.min.js">
+<link rel="preload" as="script" href="/vendor/lenis.min.js">
 <!-- Polices HÉBERGÉES ICI (fonts/), jamais chargées depuis Google : chaque visite enverrait l'IP
      du visiteur à Google sans consentement (condamné par le tribunal de Munich, 20 janv. 2022). -->
 <style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Baloo2_800ExtraBold.woff2') format('woff2')}
+</style>
+<!-- 29 déc. : les autres polices attendent le départ de l'animation (suite(), plus bas), pour laisser
+     passer d'abord Nesto, le titre et les scripts sur une connexion lente. -->
+<style id="polices" media="not all">
 @font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Baloo2_600SemiBold.woff2') format('woff2')}
 @font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Baloo2_700Bold.woff2') format('woff2')}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Baloo2_800ExtraBold.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Nunito_700Bold.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Nunito_800ExtraBold.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/Nunito_900Black.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-style:italic;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold_Italic.woff2') format('woff2')}
 </style>
+<noscript><style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Baloo2_600SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Baloo2_700Bold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Nunito_700Bold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/Nunito_800ExtraBold.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/Nunito_900Black.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:600;font-display:swap;src:url('/fonts/Nunito_600SemiBold_Italic.woff2') format('woff2')}
+</style></noscript>
 <style>
 :root{
   color-scheme: light;
@@ -115,7 +131,7 @@ a{color:inherit}
   filter:drop-shadow(0 18px 18px rgba(51,64,44,.18));-webkit-tap-highlight-color:transparent}
 .nesto-hero img{width:100%;height:auto;pointer-events:none}
 .float{position:absolute;z-index:2;will-change:transform}
-.float img{width:100%}
+.float img{width:100%;height:auto}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:9px 14px 9px 10px;
   font-weight:900;font-size:15px;box-shadow:0 4px 0 var(--edge), 0 12px 24px rgba(51,64,44,.08);white-space:nowrap;border:1.5px solid #EFE4CB}
 .chip img{width:24px;height:24px}
@@ -604,7 +620,14 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
 .intro .nav,.intro .stage,.intro .hill>*{visibility:hidden}
 </style>
 <script>
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
+/* Ce qui peut attendre l'essentiel : les polices secondaires et les objets qui flottent (data-objet). */
+function suite(){
+  document.getElementById('polices').media = 'all';
+  var objets = function(){ document.querySelectorAll('img[data-objet]').forEach(function(i){ i.src = i.dataset.objet; }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', objets); else objets();
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) suite();
+else {
   document.documentElement.classList.add('intro');
   /* Hauteur d'écran FIGÉE à l'arrivée (--ecran), sur téléphone. Dans l'appli Google, la barre du haut
      se replie en scrollant et 100svh change en direct : la partie verte glissait vers le bas.
@@ -628,7 +651,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
     window.addEventListener('load', mesure);
     [100, 300, 700].forEach(function(d){ setTimeout(mesure, d); });
   })();
-  setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 2500);
+  setTimeout(function(){ document.documentElement.classList.remove('intro'); suite(); }, 2500);
 }
 </script>
 </head>
@@ -656,14 +679,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
   <div class="stage" id="stage">
     <p class="wordmark" id="wordmark" aria-label="CRESKO"><span>C</span><span>R</span><span>E</span><span>S</span><span>K</span><span>O</span></p>
 
-    <div class="float" data-depth="1.4" data-speed="-0.5" style="left:4%;top:22%;width:clamp(46px,6vw,86px)"><img src="img/coin.webp" alt=""></div>
-    <div class="float" data-depth="0.8" data-speed="-0.25" style="left:13%;top:62%;width:clamp(40px,4.6vw,66px)"><img src="img/star.webp" alt=""></div>
-    <div class="float" data-depth="1.1" data-speed="-0.6" style="right:5%;top:16%;width:clamp(60px,8vw,120px)"><img src="img/chest-epique.webp" alt=""></div>
-    <div class="float" data-depth="0.6" data-speed="-0.35" style="right:14%;top:64%;width:clamp(44px,5.4vw,78px)"><img src="img/trophy-or.webp" alt=""></div>
-    <div class="float" data-depth="1.7" data-speed="-0.7" style="left:30%;top:4%;width:clamp(30px,3.4vw,50px)"><img src="img/coin.webp" alt=""></div>
-    <div class="float" data-depth="1.2" data-speed="-0.45" style="right:30%;top:2%;width:clamp(28px,3vw,44px)"><img src="img/star.webp" alt=""></div>
+    <div class="float" data-depth="1.4" data-speed="-0.5" style="left:4%;top:22%;width:clamp(46px,6vw,86px)"><img data-objet="img/coin.webp" width="208" height="200" alt=""></div>
+    <div class="float" data-depth="0.8" data-speed="-0.25" style="left:13%;top:62%;width:clamp(40px,4.6vw,66px)"><img data-objet="img/star.webp" width="200" height="200" alt=""></div>
+    <div class="float" data-depth="1.1" data-speed="-0.6" style="right:5%;top:16%;width:clamp(60px,8vw,120px)"><img data-objet="img/chest-epique.webp" width="287" height="320" alt=""></div>
+    <div class="float" data-depth="0.6" data-speed="-0.35" style="right:14%;top:64%;width:clamp(44px,5.4vw,78px)"><img data-objet="img/trophy-or.webp" width="280" height="286" alt=""></div>
+    <div class="float" data-depth="1.7" data-speed="-0.7" style="left:30%;top:4%;width:clamp(30px,3.4vw,50px)"><img data-objet="img/coin.webp" width="208" height="200" alt=""></div>
+    <div class="float" data-depth="1.2" data-speed="-0.45" style="right:30%;top:2%;width:clamp(28px,3vw,44px)"><img data-objet="img/star.webp" width="200" height="200" alt=""></div>
 
-    <div class="float chip-f" data-depth="0.9" data-speed="-0.3" style="left:6%;top:44%"><span class="chip"><img src="img/star.webp" alt=""><span class="xp">+20 XP</span></span></div>
+    <div class="float chip-f" data-depth="0.9" data-speed="-0.3" style="left:6%;top:44%"><span class="chip"><img data-objet="img/star.webp" width="200" height="200" alt=""><span class="xp">+20 XP</span></span></div>
     <div class="float chip-f" data-depth="1.3" data-speed="-0.55" style="right:3%;top:44%"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F97C50" d="M12.6 2.2c.4 3-1.2 4.6-2.6 6.1C8.6 9.8 7 11.4 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-1.7-.7-3-1.5-4 .1 1.3-.4 2.3-1.3 2.8.4-3.2-.5-7.5-1.6-10.9z"/><path fill="#FFC94A" d="M12 12.5c-1.3 1.2-2 2.2-2 3.4a2 2 0 0 0 4 0c0-1.2-.8-2.2-2-3.4z"/></svg><span class="co">Série : 12 jours</span></span></div>
     <div class="float chip-f" data-depth="1.0" data-speed="-0.4" style="left:22%;top:80%"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gr">Bonne réponse</span></span></div>
     <div class="float chip-f" data-depth="1.5" data-speed="-0.65" style="right:22%;top:82%"><span class="chip"><span class="co" style="font-family:var(--display);font-size:18px">×3</span><span>Combo</span></span></div>
@@ -1407,6 +1430,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
        Le bouton est là à 1,3 s. Aucune échelle au-dessus de 1 (le texte resterait flou). */
     var root = document.documentElement;
     var playIntro = function(){
+      suite();
+      // les polices changent un peu la hauteur des textes : on recale les déclenchements une fois arrivées
+      setTimeout(function(){ if (document.fonts) document.fonts.ready.then(function(){ ScrollTrigger.refresh(true); }); }, 2200);
       if (!root.classList.contains('intro') || window.scrollY > 10){ root.classList.remove('intro'); return; }
       var img = $('#nestoHero img'), hill = $('.hill');
       var box = function(el){ var q = el.getBoundingClientRect(); return {x:q.left+q.width/2, y:q.top+q.height/2, h:q.height, t:q.top}; };
