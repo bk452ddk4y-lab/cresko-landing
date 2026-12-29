@@ -564,7 +564,10 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
    d'Instagram (écran plus court), et un seul store affiché quand on reconnaît le téléphone ── */
 .os-ios .play-btn,.os-android .store-btn{display:none}
 @media (max-width:640px){
-  .hill{padding-top:52px;--hr:40px}
+  /* 29 déc. : la partie verte descend autant que l'écran visible le permet (100svh = barre d'adresse
+     affichée), en gardant sous le bouton la place de « Scrolle ». -118px au plus haut, sauf très petit
+     écran (iPhone SE), où le bouton entier passe avant. */
+  .hill{padding-top:50px;--hr:40px;margin-top:-90px;margin-top:min(clamp(-118px, calc(100svh - 775px), -44px), calc(100svh - 706px))}
   /* le titre seul, en grand sur trois lignes, puis le bouton */
   .hill h1{font-size:min(14vw,60px);line-height:.98}
   .hill h1 .w{display:block}
@@ -572,20 +575,16 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   /* sous « Scrolle » : le texte puis les cinq étoiles, au milieu de la place qui reste */
   .hill{display:flex;flex-direction:column;align-items:center}
   .hill .cta-row{width:100%}
-  .hill .scroll-hint{order:1;margin-top:26px}
+  .hill .scroll-hint{order:1;margin-top:16px}
   .hill p.lead{order:2;margin:auto auto 0;padding-top:52px;font-size:21px;line-height:1.45;text-wrap:balance}
   .hill .rating{order:3;margin:26px auto auto;flex-direction:column;gap:12px}
   .hill .rating svg{width:34px;height:34px}
-  .cta-row{margin-top:22px}
+  .cta-row{margin-top:18px}
 }
 @media (max-width:350px){
   .wordmark{font-size:78px}
   .btn.store-big b{font-size:26px}
   .fiche .btn{padding-inline:12px;font-size:14px}
-}
-@media (max-width:640px) and (max-height:700px){
-  .hill{margin-top:-118px;padding-top:50px}
-  .cta-row{margin-top:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
