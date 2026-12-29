@@ -125,7 +125,7 @@ a{color:inherit}
 .chip .gr{color:var(--green)}
 .hill{position:relative;z-index:4;margin-top:-70px;background:linear-gradient(180deg,var(--green) 0%, var(--green-dark) 100%);
   --hr:72px;border-radius:50% 50% 0 0 / calc(var(--hr)*var(--hk,1)) calc(var(--hr)*var(--hk,1)) 0 0;padding:92px var(--gutter) 64px;color:#fff;text-align:center;
-  min-height:100vh;min-height:100svh}
+  min-height:100vh;min-height:var(--ecran,100svh)}
 /* 13 oct. : le haut de page reste en place et le bloc vert monte par-dessus jusqu'à remplir l'écran */
 @supports (overflow:clip){
   .hero{overflow:clip}
@@ -567,7 +567,10 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
   /* 29 déc. : la partie verte descend autant que l'écran visible le permet (100svh = barre d'adresse
      affichée), en gardant sous le bouton la place de « Scrolle ». -118px au plus haut, sauf très petit
      écran (iPhone SE), où le bouton entier passe avant. */
-  .hill{padding-top:50px;--hr:40px;margin-top:-90px;margin-top:min(clamp(-118px, calc(100svh - 775px), -44px), calc(100svh - 706px))}
+  .hill{padding-top:50px;--hr:40px;margin-top:-90px;margin-top:min(clamp(-118px, calc(var(--ecran,100svh) - var(--place,775px)), -44px), calc(var(--ecran,100svh) - 706px))}
+  /* écran court (appli Google, Instagram) : la souris sans le mot, la partie verte descend d'autant */
+  .court .hill{--place:752px}
+  .court .scroll-hint{font-size:0;gap:0}
   /* le titre seul, en grand sur trois lignes, puis le bouton */
   .hill h1{font-size:min(14vw,60px);line-height:.98}
   .hill h1 .w{display:block}
@@ -603,6 +606,28 @@ footer .legal{flex-basis:100%;border-top:1px solid #214A32;padding-top:20px;font
 <script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
   document.documentElement.classList.add('intro');
+  /* Hauteur d'écran FIGÉE à l'arrivée (--ecran), sur téléphone. Dans l'appli Google, la barre du haut
+     se replie en scrollant et 100svh change en direct : la partie verte glissait vers le bas.
+     On ne remesure que si le téléphone tourne, ou si l'écran rétrécit alors qu'on est tout en haut. */
+  (function(){
+    if (!window.matchMedia('(pointer:coarse)').matches || !window.CSS || !CSS.supports('height','100svh')) return;
+    var root = document.documentElement, w = 0, h = 0;
+    function mesure(){
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+      root.appendChild(t); var n = Math.round(t.getBoundingClientRect().height); t.remove();
+      if (n < 200 || (window.innerWidth === w && (n >= h || window.scrollY > 0))) return;
+      w = window.innerWidth; h = n;
+      root.style.setProperty('--ecran', h + 'px');
+      root.classList.toggle('court', h < 690);
+    }
+    mesure();
+    window.addEventListener('resize', mesure);
+    // Safari place sa barre d'adresse juste après la première mesure : on revérifie pendant l'arrivée
+    document.addEventListener('DOMContentLoaded', mesure);
+    window.addEventListener('load', mesure);
+    [100, 300, 700].forEach(function(d){ setTimeout(mesure, d); });
+  })();
   setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 2500);
 }
 </script>
